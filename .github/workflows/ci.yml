@@ -1,0 +1,42 @@
+# Python CI
+# 閫傜敤: astrbot_plugin_key_guard, MoviePilot-Help, emby-api, emby
+# 浣跨敤鍓? 鏍规嵁椤圭洰瀹為檯璋冩暣 requirements.txt / pytest 璺緞
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lint-and-test:
+    name: Lint & Test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+          pip install ruff pytest
+
+      - name: Lint (ruff)
+        run: ruff check .
+
+      - name: Test (pytest)
+        run: pytest --tb=short -q
+        continue-on-error: true  # 棣栨鎺ュ叆鏃跺厛瑙傚療锛岀‘璁ゆ湁娴嬭瘯鍚庡啀鍘绘帀
