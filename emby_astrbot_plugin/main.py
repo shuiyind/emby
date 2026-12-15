@@ -1,11 +1,12 @@
-from astrbot.api.event import filter, AstrMessageEvent
-from astrbot.api.star import Context, Star, register
-from astrbot.api import logger
-from astrbot.api import AstrBotConfig
+import io
+
 import aiohttp
 import jinja2
+from astrbot.api import AstrBotConfig, logger
+from astrbot.api.event import AstrMessageEvent, filter
+from astrbot.api.star import Context, Star, register
 from PIL import Image, ImageDraw, ImageFont
-import io
+
 
 @register("emby_reporter", "shuiyind", "Emby 信息查询与报告插件，支持 Markdown 和图片输出", "1.0.0", "https://github.com/shuiyind/emby")
 class EmbyReporterPlugin(Star):
@@ -35,7 +36,7 @@ class EmbyReporterPlugin(Star):
                         "TotalCount": items.get("TotalRecordCount", 0)
                     })
                 return system_info, libraries
-            except Exception as e:
+            except Exception as e:  # noqa: BLE001
                 logger.error(f"Emby API error: {e}")
                 return None, None
 
@@ -53,7 +54,7 @@ class EmbyReporterPlugin(Star):
         for lib in libraries:
             name = lib.get('Name', 'N/A')
             count = lib.get('TotalCount', 0)
-            md += f"{name:<18}| {str(count):<10}\n"
+            md += f"{name:<18}| {count!s:<10}\n"
         md += "```"
         return md
 
@@ -67,7 +68,7 @@ class EmbyReporterPlugin(Star):
         try:
             font_path = "arial.ttf"
             font = ImageFont.truetype(font_path, font_size)
-        except:
+        except OSError:
             font = ImageFont.load_default()
         img = Image.new("RGB", (width, height), bg_color)
         draw = ImageDraw.Draw(img)
@@ -85,7 +86,7 @@ class EmbyReporterPlugin(Star):
         for lib in libraries:
             name = lib.get('Name', 'N/A')
             count = lib.get('TotalCount', 0)
-            lines.append(f"{name:<18}| {str(count):<10}")
+            lines.append(f"{name:<18}| {count!s:<10}")
         for line in lines:
             draw.text((40, y), line, font=font, fill=font_color)
             y += font_size + 10
