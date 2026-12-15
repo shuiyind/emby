@@ -7,6 +7,9 @@ updates:
       interval: "weekly"
     commit-message:
       prefix: "deps"
+    groups:
+      pip-minor-patch:
+        update-types: ["minor", "patch"]
 
   - package-ecosystem: "pip"
     directory: "/emby_reporter"
@@ -14,6 +17,9 @@ updates:
       interval: "weekly"
     commit-message:
       prefix: "deps"
+    groups:
+      pip-minor-patch:
+        update-types: ["minor", "patch"]
 
   - package-ecosystem: "github-actions"
     directory: "/"
@@ -21,3 +27,6 @@ updates:
       interval: "weekly"
     commit-message:
       prefix: "ci"
+    groups:
+      actions:
+        patterns: ["*"]
