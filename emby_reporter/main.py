@@ -1,5 +1,7 @@
-import requests
 import configparser
+
+import requests
+
 
 def get_emby_data(base_url, api_key):
     """
@@ -70,7 +72,7 @@ def format_as_markdown(system_info, libraries):
         name = lib.get('Name', 'N/A')
         count = lib.get('TotalCount', 0)
         # Adjust padding to ensure alignment. 18 for name, 10 for count.
-        md += f"{name:<18}| {str(count):<10}\n"
+        md += f"{name:<18}| {count!s:<10}\n"
     
     # End the code block
     md += "```"
